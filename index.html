@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Um céu de Natal pra você</title>
+<meta name="claude:search" content="Um presente de Natal interativo: um céu noturno com estrelas para tocar, que revelam frases, seguido de uma carta e vales românticos.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--ceu:#171b4a;--ceu2:#2b2466;--luz:#ffd98a;--rosa:#ff9db8;--texto:#f7f1ff;--papel:#fff6f8;--tinta:#3a2150}
+*{box-sizing:border-box}
+body{margin:0;color:var(--texto);font:17px/1.55 Fraunces,Georgia,serif;text-align:center}
+main{max-width:480px;margin:auto;padding:36px 20px 60px}
+h1{font-size:2.1rem;line-height:1.15;margin:0 0 10px}
+h2{font-size:1.4rem;margin:56px 0 14px}
+#sky{position:relative;height:380px;margin:22px 0 8px;background:radial-gradient(circle at 50% 45%,var(--ceu2),transparent 70%)}
+#sky svg{position:absolute;inset:0;width:100%;height:100%}
+.star{position:absolute;width:56px;height:56px;margin:-28px;border:0;background:none;color:#8d88c9;font-size:30px;cursor:pointer;animation:p 2.4s ease-in-out infinite}
+.star.on{color:var(--luz);text-shadow:0 0 16px var(--luz);animation:none}
+@keyframes p{50%{transform:scale(1.25);color:var(--texto)}}
+button:focus-visible{outline:2px solid var(--luz);border-radius:8px}
+#msg{min-height:140px}
+#msg p{margin:6px 0;font-style:italic}
+#msg small{color:var(--rosa)}
+#after{display:none}
+.carta{background:var(--papel);color:var(--tinta);border-radius:4px;padding:28px 22px;text-align:left;font:500 1.4rem/1.35 Caveat,cursive;transform:rotate(-1deg)}
+.vale{display:block;width:100%;margin:12px 0;padding:16px;border:2px dashed var(--rosa);border-radius:14px;background:none;color:var(--texto);font:inherit;cursor:pointer}
+.vale.ok{background:var(--rosa);color:var(--tinta);border-style:solid}
+#fim{font-size:1.5rem;color:var(--luz);margin-top:40px}
+html{background:#0c0a26}
+#galaxia{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 130% 28% at 50% 42%,#b9a6ff2e,#7c4fd12b 45%,transparent 70%),radial-gradient(circle at 12% 18%,#d9559d55,transparent 42%),radial-gradient(circle at 92% 72%,#2f7fd955,transparent 46%),radial-gradient(circle at 25% 95%,#8a3fc455,transparent 45%),linear-gradient(160deg,#0c0a26,#1b1650 50%,#0b0a22)}
+#galaxia canvas{width:100%;height:100%;display:block}
+h1,#msg,#after>h2{text-shadow:0 0 18px #b58cff99}
+.carta{box-shadow:0 0 34px #ff9db855}
+.vale{background:#17133f99}
+@media(prefers-reduced-motion:reduce){.star{animation:none}}
+</style>
+</head>
+<body>
+<div id="galaxia" aria-hidden="true"><canvas></canvas></div>
+<main>
+<h1>Carol 💫, fiz um céu pra você</h1>
+<div>Toque em cada estrela. Cada uma guarda um pedacinho de nós.</div>
+<div id="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="line" fill="none" stroke="#ffd98a" stroke-width="2" vector-effect="non-scaling-stroke" opacity="0" points="50,30 72,12 92,36 80,62 50,90 20,62 8,36 28,12 50,30"/></svg></div>
+<div id="msg" aria-live="polite"></div>
+<div id="after">
+<h2>Agora, uma cartinha</h2>
+<div class="carta">
+<p>Meu amor, minha estrelinha,</p>
+<p>esse é o nosso primeiro Natal, e sexta, dia 25, a gente faz 1 mês de namoro. Que presente, né?</p>
+<p>Desde aquela primeira call eu já tinha curtido o seu jeito. Depois vi que você era fofinha, inteligente e linda. Como não apaixonar?</p>
+<p>Hoje eu quero que você se sinta amada, do seu jeitinho, sem precisar ser tudo perfeito. Ainda vai chegar o Natal em que a gente passa agarradinho, na nossa casinha.</p>
+<p>Feliz Natal, minha baixinha favorita.<br>Com todo o meu amor, Vitor 💖</p>
+</div>
+<h2>Seus vales de Natal</h2>
+<div>Não têm validade. Toque pra guardar.</div>
+<button class="vale">Um abraço bem demorado no dia em que a gente se encontrar</button>
+<button class="vale">Mil beijinhos acumulados, pra cobrar todos no dia em que a gente se encontrar</button>
+<button class="vale">Uma maratona juntos, e você escolhe o que assistir</button>
+<button class="vale">Um dia cozinhando um pro outro (sem bomba nuclear, prometo tentar)</button>
+<div id="fim">Eu te amo mt mt mt ❤️</div>
+</div>
+</main>
+<script>
+const s=[
+[50,30,"“Ta com cara do amor da minha vida”","eu, em 18/11, e não estava errado"],
+[72,12,"“Amo tudo em você, suas qualidades, seus defeitos, seu jeito, sua voz, sua risada”","você, 01/12. E eu amo tudo em você também"],
+[92,36,"“Nem as estrelas que eu amo tanto superam o amor que eu sinto por ti”","você, 21/11"],
+[80,62,"“Nem se eu passasse a vida inteira contando cada uma delas” eu chegaria perto do tanto que te amo","eu, sobre as estrelas, 23/11"],
+[50,90,"25/11: o dia que a gente começou a namorar","o meu favorito"],
+[20,62,"“Quero estar velhinho e a gente juntos”","eu, 25/11. Continuo querendo"],
+[8,36,"“Até finalmente estarmos juntos na nossa casinha”","você, 01/12"],
+[28,12,"Você é única: em todo o universo não existe outra você","por isso é minha mulher favorita"]];
+let n=0;
+s.forEach((d,i)=>{const b=document.createElement('button');b.className='star';b.textContent='★';b.setAttribute('aria-label','Estrela '+(i+1));b.style.cssText=`left:${d[0]}%;top:${d[1]}%;animation-delay:${i*.3}s`;
+b.onclick=()=>{if(!b.classList.contains('on')){b.classList.add('on');n++}
+const m=document.getElementById('msg');m.innerHTML=`<p>${d[2]}</p><small>${d[3]}</small><div>${n} de 8 estrelas</div>`;
+if(n===8){line.setAttribute('opacity','.8');after.style.display='block';m.innerHTML+='<p>Formaram um coração. A cartinha está logo abaixo ↓</p>'}};
+sky.appendChild(b)});
+document.querySelectorAll('.vale').forEach(v=>v.onclick=()=>{if(!v.classList.contains('ok')){v.classList.add('ok');v.textContent='Guardado 💌 '+v.textContent}});
+
+// fundo: estrelas piscando e estrelas cadentes
+const c=document.querySelector('#galaxia canvas'),x=c.getContext('2d'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,pontos=[],cad=[],prox=600,antes=0;
+function medir(){const r=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+pontos=Array.from({length:Math.round(W*H/3500)},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,f:Math.random()*6.3,cor:i%9?'#fff':i%2?'#ffd98a':'#ff9db8'}))}
+function desenhar(t){const dt=Math.min(t-antes,50)/1000;antes=t;x.clearRect(0,0,W,H);
+for(const p of pontos){x.globalAlpha=calmo?.7:.55+.45*Math.sin(t/700+p.f);x.fillStyle=p.cor;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+x.globalAlpha=1;
+if(!calmo&&t>prox){cad.push({x:Math.random()*W*.9+W*.3,y:Math.random()*H*.5,v:420+Math.random()*260,t:0});prox=t+900+Math.random()*1800}
+cad=cad.filter(e=>(e.t+=dt)<1.2);
+for(const e of cad){const px=e.x-e.v*e.t,py=e.y+e.v*.55*e.t,g=x.createLinearGradient(px,py,px+110,py-60);
+g.addColorStop(0,'#fff');g.addColorStop(1,'#ffffff00');x.globalAlpha=Math.sin(Math.PI*e.t/1.2);x.strokeStyle=g;x.lineWidth=2;x.lineCap='round';x.beginPath();x.moveTo(px,py);x.lineTo(px+110,py-60);x.stroke()}
+x.globalAlpha=1;if(!calmo)requestAnimationFrame(desenhar)}
+function iniciar(){medir();if(calmo)desenhar(0)}
+addEventListener('resize',iniciar);iniciar();if(!calmo)requestAnimationFrame(desenhar);
+</script>
+</body>
+</html>
